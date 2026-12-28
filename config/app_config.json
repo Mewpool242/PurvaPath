@@ -1,0 +1,14 @@
+{
+  "APP_NAME": "PurvaPath — NER Logistics Resilience & Mobility Platform",
+  "APP_SHORT_NAME": "PurvaPath Grid",
+  "PROJECT_CODE": "BCS506 / SIH26002 (MDoNER)",
+  "DEFAULT_WEATHER_PROVIDER": "simulated",
+  "OPEN_METEO_CACHE_TTL_SEC": 900,
+  "MAX_PHOTO_UPLOAD_BYTES": 2097152,
+  "SUPPORTED_LANGUAGES": [
+    {"code": "en", "label": "English", "review_status": "source"},
+    {"code": "hi", "label": "हिन्दी (Hindi)", "review_status": "machine_translated_review_needed"},
+    {"code": "as", "label": "অসমীয়া (Assamese)", "review_status": "machine_translated_review_needed"},
+    {"code": "bn", "label": "বাংলা (Bengali)", "review_status": "machine_translated_review_needed"}
+  ]
+}

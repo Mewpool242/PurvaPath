@@ -1,0 +1,46 @@
+{
+  "alert_types": [
+    {
+      "id": "blocked_road",
+      "label": "Blocked Road Corridor",
+      "default_severity": "critical",
+      "roles": ["driver", "citizen", "field_officer", "admin"]
+    },
+    {
+      "id": "bridge_damage",
+      "label": "Bridge Structural Alert",
+      "default_severity": "critical",
+      "roles": ["driver", "field_officer", "admin"]
+    },
+    {
+      "id": "inaccessible_region",
+      "label": "Inaccessible / Cut-Off Settlement",
+      "default_severity": "critical",
+      "roles": ["citizen", "field_officer", "admin"]
+    },
+    {
+      "id": "high_risk_corridor",
+      "label": "High-Risk Corridor Warning",
+      "default_severity": "warning",
+      "roles": ["driver", "field_officer", "admin"]
+    },
+    {
+      "id": "delayed_delivery",
+      "label": "Delayed Delivery / Detour",
+      "default_severity": "warning",
+      "roles": ["driver", "admin"]
+    },
+    {
+      "id": "deadline_at_risk",
+      "label": "Critical Mission Deadline at Risk",
+      "default_severity": "critical",
+      "roles": ["driver", "admin"]
+    },
+    {
+      "id": "new_verified_report",
+      "label": "New Verified Field Report",
+      "default_severity": "warning",
+      "roles": ["driver", "citizen", "field_officer", "admin"]
+    }
+  ]
+}

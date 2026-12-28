@@ -1,0 +1,23 @@
+{
+  "_meta": {
+    "description": "Major referral hospitals and district HQ emergency destinations in NER. Coordinates are town-level approximate references for logistics routing.",
+    "approximate_notice": "All hospital coordinates are marked approximate=true for academic routing simulation."
+  },
+  "relief_hubs": ["guwahati", "silchar", "siliguri", "dimapur"],
+  "hospitals": [
+    {"id": "hosp_gmch", "name": "GMCH (Gauhati Medical College & Hospital)", "node_id": "guwahati", "district_id": "kamrup_metro", "state": "Assam", "lat": 26.154, "lon": 91.771, "approximate": true, "beds": 2000, "tier": "Regional Apex"},
+    {"id": "hosp_neigrihms", "name": "NEIGRIHMS Referral Hospital, Shillong", "node_id": "shillong", "district_id": "east_khasi_hills", "state": "Meghalaya", "lat": 25.595, "lon": 91.938, "approximate": true, "beds": 600, "tier": "Regional Apex"},
+    {"id": "hosp_rims", "name": "RIMS (Regional Institute of Medical Sciences), Imphal", "node_id": "imphal", "district_id": "imphal_west", "state": "Manipur", "lat": 24.819, "lon": 93.922, "approximate": true, "beds": 1070, "tier": "Regional Apex"},
+    {"id": "hosp_smch", "name": "Silchar Medical College & Hospital (SMCH)", "node_id": "silchar", "district_id": "cachar", "state": "Assam", "lat": 24.777, "lon": 92.794, "approximate": true, "beds": 900, "tier": "Medical College"},
+    {"id": "hosp_haflong", "name": "Haflong Civil Hospital (Dima Hasao DHQ)", "node_id": "haflong", "district_id": "dima_hasao", "state": "Assam", "lat": 25.174, "lon": 93.021, "approximate": true, "beds": 200, "tier": "District Hospital"},
+    {"id": "hosp_agmc", "name": "AGMC & GBP Referral Hospital, Agartala", "node_id": "agartala", "district_id": "west_tripura", "state": "Tripura", "lat": 23.861, "lon": 91.292, "approximate": true, "beds": 1100, "tier": "Medical College"},
+    {"id": "hosp_stnm", "name": "STNM State Referral Hospital, Gangtok", "node_id": "gangtok", "district_id": "gangtok", "state": "Sikkim", "lat": 27.319, "lon": 88.606, "approximate": true, "beds": 575, "tier": "State Referral"},
+    {"id": "hosp_mangan", "name": "Mangan District Hospital (North Sikkim)", "node_id": "mangan", "district_id": "mangan", "state": "Sikkim", "lat": 27.510, "lon": 88.533, "approximate": true, "beds": 100, "tier": "District Hospital"},
+    {"id": "hosp_trihms", "name": "TRIHMS Referral Hospital, Naharlagun / Itanagar", "node_id": "itanagar", "district_id": "papum_pare", "state": "Arunachal Pradesh", "lat": 27.104, "lon": 93.694, "approximate": true, "beds": 500, "tier": "Medical College"},
+    {"id": "hosp_tawang", "name": "Khandro Drowa Sangmo District Hospital, Tawang", "node_id": "tawang", "district_id": "tawang", "state": "Arunachal Pradesh", "lat": 27.588, "lon": 91.862, "approximate": true, "beds": 100, "tier": "District Hospital"},
+    {"id": "hosp_amch", "name": "AMCH (Assam Medical College), Dibrugarh", "node_id": "dibrugarh", "district_id": "dibrugarh", "state": "Assam", "lat": 27.490, "lon": 94.943, "approximate": true, "beds": 1350, "tier": "Medical College"},
+    {"id": "hosp_kohima", "name": "Naga Hospital Authority, Kohima", "node_id": "kohima", "district_id": "kohima", "state": "Nagaland", "lat": 25.670, "lon": 94.104, "approximate": true, "beds": 300, "tier": "State Hospital"},
+    {"id": "hosp_aizawl", "name": "Civil Hospital, Aizawl", "node_id": "aizawl", "district_id": "aizawl", "state": "Mizoram", "lat": 23.729, "lon": 92.719, "approximate": true, "beds": 350, "tier": "State Hospital"},
+    {"id": "hosp_noney", "name": "Noney District Medical Centre", "node_id": "noney", "district_id": "noney", "state": "Manipur", "lat": 24.867, "lon": 93.622, "approximate": true, "beds": 60, "tier": "District Hospital"}
+  ]
+}

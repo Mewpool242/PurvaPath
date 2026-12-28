@@ -1,0 +1,132 @@
+{
+  "_meta": {
+    "description": "Multilingual UI and alert template strings for English, Hindi, Assamese, and Bengali.",
+    "translation_notice": "Hindi (hi), Assamese (as), and Bengali (bn) strings are machine-translated and marked for native-speaker review before field deployment."
+  },
+  "languages": {
+    "en": {
+      "review_status": "source",
+      "ui": {
+        "title": "PurvaPath — NER Logistics Resilience & Mobility",
+        "sim_badge": "SIMULATED DATA (BCS506)",
+        "tab_planner": "Missions & Planner",
+        "tab_sim": "Disruptions & ML",
+        "tab_reports": "Field Reports",
+        "tab_access": "Accessibility",
+        "tab_alerts": "Alert Centre",
+        "tab_analytics": "Bottlenecks & Analytics",
+        "view_map": "Command Map",
+        "view_schematic": "Network Schematic",
+        "emergency_on": "EMERGENCY MODE ACTIVE",
+        "emergency_off": "Emergency Mode Off",
+        "online": "Online — Synced",
+        "offline": "Offline — Queuing Locally",
+        "plan_dispatch": "Create Mission & Start Vehicle",
+        "preview_routes": "Preview Routes",
+        "lang_notice": "Source English"
+      },
+      "alerts": {
+        "blocked_road": "BLOCKED ROAD: {road} in {district} is impassable ({detail}).",
+        "bridge_damage": "BRIDGE ALERT: {bridge} ({road}) damaged — condition rating {cond}/100.",
+        "inaccessible_region": "ISOLATED REGION: {town} ({state}) has lost all passable road links (Index {idx}/100).",
+        "high_risk_corridor": "HIGH RISK CORRIDOR: {road} in {district} reached R={risk} (V={v}, W={w}).",
+        "delayed_delivery": "DELAYED / REROUTED: {vehicle} rerouted via alternate corridor (+{incurred}m detour, {avoided}m avoided).",
+        "deadline_at_risk": "DEADLINE AT RISK: Mission {mission} ({cargo}) ETA {eta}m exceeds {deadline}m deadline!",
+        "new_verified_report": "VERIFIED REPORT: #{id} ({type}) confirmed on {road} by {reviewer}."
+      }
+    },
+    "hi": {
+      "review_status": "machine_translated_review_needed",
+      "ui": {
+        "title": "पूर्वोत्तर स्मार्ट लॉजिस्टिक्स और सुलभता बुद्धिमत्ता मंच",
+        "sim_badge": "अनुरूपित डेटा (SIMULATED · BCS506)",
+        "tab_planner": "मिशन और मार्ग योजना",
+        "tab_sim": "अवरोध और ML मॉडल",
+        "tab_reports": "क्षेत्रीय रिपोर्ट",
+        "tab_access": "सुलभता सूचकांक",
+        "tab_alerts": "अलर्ट केंद्र",
+        "tab_analytics": "बॉटलनेक और विश्लेषण",
+        "view_map": "कमांड मानचित्र",
+        "view_schematic": "नेटवर्क आरेख",
+        "emergency_on": "आपातकालीन मोड सक्रिय",
+        "emergency_off": "आपातकालीन मोड बंद",
+        "online": "ऑनलाइन — सिंक सक्रिय",
+        "offline": "ऑफ़लाइन — स्थानीय कतार",
+        "plan_dispatch": "मिशन बनाएं और वाहन भेजें",
+        "preview_routes": "मार्ग पूर्वावलोकन",
+        "lang_notice": "मशीन-अनुवादित (समीक्षा आवश्यक)"
+      },
+      "alerts": {
+        "blocked_road": "सड़क अवरुद्ध: {district} में {road} बंद है ({detail})।",
+        "bridge_damage": "पुल चेतावनी: {bridge} ({road}) क्षतिग्रस्त — स्थिति रेटिंग {cond}/100।",
+        "inaccessible_region": "अगम्य क्षेत्र: {town} ({state}) का सड़क संपर्क टूट गया है (सूचकांक {idx}/100)।",
+        "high_risk_corridor": "उच्च जोखिम मार्ग: {district} में {road} का जोखिम R={risk} तक पहुंचा (V={v}, W={w})।",
+        "delayed_delivery": "मार्ग परिवर्तित / विलंब: {vehicle} को वैकल्पिक मार्ग से भेजा गया (+{incurred} मिनट, {avoided} मिनट बचाए)।",
+        "deadline_at_risk": "समय-सीमा जोखिम: मिशन {mission} ({cargo}) का अनुमानित समय {eta} मिनट, सीमा {deadline} मिनट से अधिक है!",
+        "new_verified_report": "सत्यापित रिपोर्ट: #{id} ({type}) की {road} पर {reviewer} द्वारा पुष्टि की गई।"
+      }
+    },
+    "as": {
+      "review_status": "machine_translated_review_needed",
+      "ui": {
+        "title": "উত্তৰ-পূব স্মাৰ্ট লজিষ্টিকছ আৰু গম্যতা বুদ্ধিমত্তা মঞ্চ",
+        "sim_badge": "অনুকৰণ কৰা তথ্য (SIMULATED · BCS506)",
+        "tab_planner": "মিছন আৰু পথ পৰিকল্পনা",
+        "tab_sim": "বিঘিনি আৰু ML মডেল",
+        "tab_reports": "ক্ষেত্ৰ প্ৰতিবেদন",
+        "tab_access": "গম্যতা সূচকাংক",
+        "tab_alerts": "সতৰ্কবাণী কেন্দ্ৰ",
+        "tab_analytics": "বাধা আৰু বিশ্লেষণ",
+        "view_map": "কমাণ্ড মেপ",
+        "view_schematic": "নেটৱৰ্ক চিত্ৰ",
+        "emergency_on": "জৰুৰীকালীন অৱস্থা সক্ৰিয়",
+        "emergency_off": "জৰুৰীকালীন অৱস্থা বন্ধ",
+        "online": "অনলাইন — ছিংক হৈ আছে",
+        "offline": "অফলাইন — স্থানীয় শাৰীত",
+        "plan_dispatch": "মিছন সৃষ্টি কৰি বাহন পঠাওক",
+        "preview_routes": "পথ পূৰ্বদৰ্শন",
+        "lang_notice": "যান্ত্ৰিক অনুবাদ (মূল্যাংকন প্ৰয়োজন)"
+      },
+      "alerts": {
+        "blocked_road": "পথ অৱৰুদ্ধ: {district}-ৰ {road} বন্ধ হৈছে ({detail})।",
+        "bridge_damage": "দলং সতৰ্কবাণী: {bridge} ({road}) ক্ষতিগ্ৰস্ত — অৱস্থা {cond}/100।",
+        "inaccessible_region": "বিচ্ছিন্ন অঞ্চল: {town} ({state})-ৰ পথ সংযোগ বিচ্ছিন্ন হৈছে (সূচকাংক {idx}/100)।",
+        "high_risk_corridor": "উচ্চ বিপদজনক পথ: {district}-ৰ {road}-ত বিপদ R={risk} (V={v}, W={w})।",
+        "delayed_delivery": "পথ পৰিৱৰ্তন: {vehicle} বিকল্প পথেৰে গৈছে (+{incurred} মিঃ, {avoided} মিঃ ৰক্ষা)।",
+        "deadline_at_risk": "সময়সীমা বিপদ: মিছন {mission} ({cargo}) ETA {eta} মিঃ, সীমা {deadline} মিঃ অতিক্ৰম!",
+        "new_verified_report": "নিশ্চিত প্ৰতিবেদন: #{id} ({type}) {road}-ত {reviewer}-ৰ দ্বাৰা অনুমোদিত।"
+      }
+    },
+    "bn": {
+      "review_status": "machine_translated_review_needed",
+      "ui": {
+        "title": "উত্তর-পূর্ব স্মার্ট লজিস্টিকস ও প্রবেশগম্যতা প্ল্যাটফর্ম",
+        "sim_badge": "সিমুলেটেড ডেটা (SIMULATED · BCS506)",
+        "tab_planner": "মিশন ও রুট পরিকল্পনা",
+        "tab_sim": "বিঘ্ন ও ML মডেল",
+        "tab_reports": "মাঠ পর্যায়ের রিপোর্ট",
+        "tab_access": "প্রবেশগম্যতা সূচক",
+        "tab_alerts": "সতর্কতা কেন্দ্র",
+        "tab_analytics": "প্রতিবন্ধকতা ও বিশ্লেষণ",
+        "view_map": "কমান্ড মানচিত্র",
+        "view_schematic": "নেটওয়ার্ক ডায়াগ্রাম",
+        "emergency_on": "জরুরি মোড সক্রিয়",
+        "emergency_off": "জরুরি মোড বন্ধ",
+        "online": "অনলাইন — সিঙ্ক যুক্ত",
+        "offline": "অফলাইন — স্থানীয় কিউ",
+        "plan_dispatch": "মিশন তৈরি করে যান পাঠান",
+        "preview_routes": "রুট প্রিভিউ",
+        "lang_notice": "যান্ত্রিক অনুবাদ (পর্যালোচনা প্রয়োজন)"
+      },
+      "alerts": {
+        "blocked_road": "রাস্তা বন্ধ: {district}-এর {road} অচল ({detail})।",
+        "bridge_damage": "সেতু সতর্কতা: {bridge} ({road}) ক্ষতিগ্রস্ত — অবস্থা {cond}/100।",
+        "inaccessible_region": "বিচ্ছিন্ন এলাকা: {town} ({state})-এর সড়ক যোগাযোগ বিচ্ছিন্ন (সূচক {idx}/100)।",
+        "high_risk_corridor": "উচ্চ ঝুঁকিপূর্ণ পথ: {district}-এর {road}-এ ঝুঁকি R={risk} (V={v}, W={w})।",
+        "delayed_delivery": "বিকল্প রুট: {vehicle} নিরাপদ পথে ঘোরানো হয়েছে (+{incurred} মি., {avoided} মি. সাশ্রয়)।",
+        "deadline_at_risk": "সময়সীমা ঝুঁকি: মিশন {mission} ({cargo}) ETA {eta} মি., সীমা {deadline} মি. অতিক্রম!",
+        "new_verified_report": "যাচাইকৃত রিপোর্ট: #{id} ({type}) {road}-এ {reviewer} দ্বারা নিশ্চিত।"
+      }
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "cargo_types": [
+    {
+      "id": "medicines",
+      "label": "Emergency Medicines & Vaccines",
+      "priority": 1,
+      "risk_aversion": 2.8,
+      "max_acceptable_risk": 1.05,
+      "speed_factor": 1.05,
+      "description": "Cold-chain & life-saving medical supplies; avoids medium-high hazard corridors most aggressively."
+    },
+    {
+      "id": "perishables",
+      "label": "Perishable Produce & Dairy",
+      "priority": 2,
+      "risk_aversion": 2.1,
+      "max_acceptable_risk": 1.20,
+      "speed_factor": 1.02,
+      "description": "Time-sensitive horticulture and fresh produce requiring minimal delay exposure."
+    },
+    {
+      "id": "fuel_lpg",
+      "label": "Fuel, Diesel & LPG Tankers",
+      "priority": 3,
+      "risk_aversion": 1.9,
+      "max_acceptable_risk": 1.25,
+      "speed_factor": 0.92,
+      "description": "Hazardous inflammable cargo; strongly avoids steep unstable ghats and flash-flood bottlenecks."
+    },
+    {
+      "id": "food_grains",
+      "label": "PDS Food Grains & Essentials",
+      "priority": 4,
+      "risk_aversion": 1.4,
+      "max_acceptable_risk": 1.45,
+      "speed_factor": 0.95,
+      "description": "Bulk FCI/essential supplies balancing corridor reliability and delivery cost."
+    },
+    {
+      "id": "general",
+      "label": "General Consumer Freight",
+      "priority": 5,
+      "risk_aversion": 1.0,
+      "max_acceptable_risk": 1.60,
+      "speed_factor": 1.0,
+      "description": "Standard commercial freight with balanced distance and risk weighting."
+    },
+    {
+      "id": "construction",
+      "label": "Construction & Heavy Materials",
+      "priority": 6,
+      "risk_aversion": 0.65,
+      "max_acceptable_risk": 1.85,
+      "speed_factor": 0.88,
+      "description": "Cement, steel, and heavy aggregates; tolerates heavy weather caution unless roads are blocked."
+    }
+  ]
+}

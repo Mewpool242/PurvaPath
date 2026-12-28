@@ -1,0 +1,434 @@
+{
+  "_meta": {
+    "description": "Static district vulnerability V(d) in [0,1] and hazard cluster classification for NER districts.",
+    "clusters": {
+      "A": "Landslide-prone mountain / hill corridor",
+      "B": "Riverine / alluvial flood plain"
+    },
+    "anchors": {
+      "dima_hasao": 0.85,
+      "kamrup_metro": 0.30
+    },
+    "calibration_note": "Values other than the Dima Hasao (0.85) and Kamrup Metro (0.30) anchors are documented engineering assumptions informed by GSI NLSM susceptibility zones and NRSC Landslide Atlas of India (2023) context, and must be calibrated against empirical corridor failure records. NRSC Atlas district ranks measure socio-economic exposure (population, houses, roads), not hazard intensity, and are therefore NOT mapped directly to V(d)."
+  },
+  "districts": [
+    {
+      "id": "malda_wb",
+      "name": "Malda (Mainland Entry)",
+      "state": "West Bengal",
+      "cluster": "B",
+      "v_score": 0.32,
+      "calibration_status": "documented_assumption_to_calibrate",
+      "atlas_context": "Ganga-Mahananda flood plain outside NER; low slope hazard, moderate seasonal riverine flood exposure.",
+      "centroid": [25.009, 88.141],
+      "radius_km": 32
+    },
+    {
+      "id": "darjeeling_siliguri",
+      "name": "Darjeeling / Siliguri Corridor",
+      "state": "West Bengal",
+      "cluster": "A",
+      "v_score": 0.69,
+      "calibration_status": "documented_assumption_to_calibrate",
+      "atlas_context": "Strategic 22 km Siliguri bottleneck; foothills & Teesta/NH-10 approach with high monsoon slope instability.",
+      "centroid": [26.727, 88.395],
+      "radius_km": 28
+    },
+    {
+      "id": "gangtok",
+      "name": "Gangtok (East Sikkim)",
+      "state": "Sikkim",
+      "cluster": "A",
+      "v_score": 0.76,
+      "calibration_status": "documented_assumption_to_calibrate",
+      "atlas_context": "Sikkim Himalaya steep phyllite/schist terrain along NH-10; high NLSM susceptibility and seismic sensitivity.",
+      "centroid": [27.331, 88.614],
+      "radius_km": 22
+    },
+    {
+      "id": "mangan",
+      "name": "Mangan (North Sikkim)",
+      "state": "Sikkim",
+      "cluster": "A",
+      "v_score": 0.84,
+      "calibration_status": "documented_assumption_to_calibrate",
+      "atlas_context": "Extreme high-relief Teesta basin (Mantam 2016 slide, 2011 earthquake, GLOF-exposed corridor).",
+      "centroid": [27.509, 88.532],
+      "radius_km": 28
+    },
+    {
+      "id": "namchi",
+      "name": "Namchi (South Sikkim)",
+      "state": "Sikkim",
+      "cluster": "A",
+      "v_score": 0.74,
+      "calibration_status": "documented_assumption_to_calibrate",
+      "atlas_context": "Steep Himalayan hill slopes with monsoon landslide clusters.",
+      "centroid": [27.167, 88.364],
+      "radius_km": 20
+    },
+    {
+      "id": "alipurduar",
+      "name": "Alipurduar (Dooars)",
+      "state": "West Bengal",
+      "cluster": "B",
+      "v_score": 0.44,
+      "calibration_status": "documented_assumption_to_calibrate",
+      "atlas_context": "Sub-Himalayan Dooars alluvial plain subject to flash rivers from Bhutan hills.",
+      "centroid": [26.489, 89.527],
+      "radius_km": 30
+    },
+    {
+      "id": "dhubri",
+      "name": "Dhubri",
+      "state": "Assam",
+      "cluster": "B",
+      "v_score": 0.54,
+      "calibration_status": "documented_assumption_to_calibrate",
+      "atlas_context": "Lower Brahmaputra riverine plain & NW-2 gateway; high monsoon flood & riverbank erosion vulnerability.",
+      "centroid": [26.021, 89.974],
+      "radius_km": 28
+    },
+    {
+      "id": "bongaigaon",
+      "name": "Bongaigaon / Jogighopa",
+      "state": "Assam",
+      "cluster": "B",
+      "v_score": 0.43,
+      "calibration_status": "documented_assumption_to_calibrate",
+      "atlas_context": "Brahmaputra north-bank multimodal hub; riverine flood plain with moderate monsoon inundation risk.",
+      "centroid": [26.477, 90.558],
+      "radius_km": 26
+    },
+    {
+      "id": "goalpara",
+      "name": "Goalpara",
+      "state": "Assam",
+      "cluster": "B",
+      "v_score": 0.46,
+      "calibration_status": "documented_assumption_to_calibrate",
+      "atlas_context": "South-bank Brahmaputra alluvial corridor with flood & bank erosion exposure.",
+      "centroid": [26.164, 90.625],
+      "radius_km": 26
+    },
+    {
+      "id": "kamrup_metro",
+      "name": "Kamrup Metro (Guwahati)",
+      "state": "Assam",
+      "cluster": "B",
+      "v_score": 0.30,
+      "calibration_status": "prompt_anchor",
+      "atlas_context": "Anchor district V(Kamrup Metro)=0.30. Urbanized Brahmaputra valley hub with localized hillock & urban flood pockets.",
+      "centroid": [26.145, 91.736],
+      "radius_km": 24
+    },
+    {
+      "id": "ri_bhoi",
+      "name": "Ri-Bhoi (Nongpoh)",
+      "state": "Meghalaya",
+      "cluster": "A",
+      "v_score": 0.60,
+      "calibration_status": "documented_assumption_to_calibrate",
+      "atlas_context": "Shillong plateau northern escarpment along NH-6; steep cut slopes and heavy monsoon cloudbursts.",
+      "centroid": [25.902, 91.878],
+      "radius_km": 24
+    },
+    {
+      "id": "east_khasi_hills",
+      "name": "East Khasi Hills (Shillong)",
+      "state": "Meghalaya",
+      "cluster": "A",
+      "v_score": 0.68,
+      "calibration_status": "documented_assumption_to_calibrate",
+      "atlas_context": "Extreme orographic rainfall belt; high slope-failure hazard along escarpment highways.",
+      "centroid": [25.579, 91.893],
+      "radius_km": 26
+    },
+    {
+      "id": "west_garo_hills",
+      "name": "West Garo Hills (Tura)",
+      "state": "Meghalaya",
+      "cluster": "A",
+      "v_score": 0.58,
+      "calibration_status": "documented_assumption_to_calibrate",
+      "atlas_context": "Garo hill tracts; moderate-to-high monsoon slope slides and flash drainage surges.",
+      "centroid": [25.514, 90.203],
+      "radius_km": 28
+    },
+    {
+      "id": "west_jaintia_hills",
+      "name": "West Jaintia Hills (Jowai)",
+      "state": "Meghalaya",
+      "cluster": "A",
+      "v_score": 0.66,
+      "calibration_status": "documented_assumption_to_calibrate",
+      "atlas_context": "Eastern Meghalaya plateau & Sonapur/Ratacherra slide-prone limestone/sandstone slopes on NH-6.",
+      "centroid": [25.451, 92.209],
+      "radius_km": 26
+    },
+    {
+      "id": "nagaon",
+      "name": "Nagaon",
+      "state": "Assam",
+      "cluster": "B",
+      "v_score": 0.42,
+      "calibration_status": "documented_assumption_to_calibrate",
+      "atlas_context": "Central Brahmaputra flood plain (Kopili/Kalang basin); recurrent riverine flood hazard.",
+      "centroid": [26.348, 92.684],
+      "radius_km": 28
+    },
+    {
+      "id": "sonitpur",
+      "name": "Sonitpur (Tezpur)",
+      "state": "Assam",
+      "cluster": "B",
+      "v_score": 0.46,
+      "calibration_status": "documented_assumption_to_calibrate",
+      "atlas_context": "North-bank Brahmaputra & Jia Bharali alluvial flood plain.",
+      "centroid": [26.653, 92.793],
+      "radius_km": 28
+    },
+    {
+      "id": "west_kameng",
+      "name": "West Kameng (Bhalukpong)",
+      "state": "Arunachal Pradesh",
+      "cluster": "A",
+      "v_score": 0.76,
+      "calibration_status": "documented_assumption_to_calibrate",
+      "atlas_context": "Steep Himalayan foothills & Sela/Bomdila ghat road cuts along NH-13.",
+      "centroid": [27.016, 92.650],
+      "radius_km": 30
+    },
+    {
+      "id": "tawang",
+      "name": "Tawang",
+      "state": "Arunachal Pradesh",
+      "cluster": "A",
+      "v_score": 0.82,
+      "calibration_status": "documented_assumption_to_calibrate",
+      "atlas_context": "High-altitude Trans-Arunachal mountain pass terrain; snowmelt, slides, and dense fog.",
+      "centroid": [27.586, 91.859],
+      "radius_km": 28
+    },
+    {
+      "id": "papum_pare",
+      "name": "Papum Pare (Itanagar)",
+      "state": "Arunachal Pradesh",
+      "cluster": "A",
+      "v_score": 0.70,
+      "calibration_status": "documented_assumption_to_calibrate",
+      "atlas_context": "Siwalik foothill soft sedimentary slopes with frequent monsoon highway blockages.",
+      "centroid": [27.084, 93.605],
+      "radius_km": 26
+    },
+    {
+      "id": "east_siang",
+      "name": "East Siang (Pasighat)",
+      "state": "Arunachal Pradesh",
+      "cluster": "A",
+      "v_score": 0.72,
+      "calibration_status": "documented_assumption_to_calibrate",
+      "atlas_context": "Siang gorge exit zone; steep hill slides transitioning to riverine flooding.",
+      "centroid": [28.062, 95.326],
+      "radius_km": 28
+    },
+    {
+      "id": "jorhat",
+      "name": "Jorhat",
+      "state": "Assam",
+      "cluster": "B",
+      "v_score": 0.48,
+      "calibration_status": "documented_assumption_to_calibrate",
+      "atlas_context": "Upper Brahmaputra flood plain & Neamati riverine bank-erosion corridor.",
+      "centroid": [26.751, 94.204],
+      "radius_km": 26
+    },
+    {
+      "id": "dibrugarh",
+      "name": "Dibrugarh",
+      "state": "Assam",
+      "cluster": "B",
+      "v_score": 0.50,
+      "calibration_status": "documented_assumption_to_calibrate",
+      "atlas_context": "Upper Brahmaputra valley with high monsoon discharge and bank-erosion pressure.",
+      "centroid": [27.473, 94.912],
+      "radius_km": 26
+    },
+    {
+      "id": "tinsukia",
+      "name": "Tinsukia",
+      "state": "Assam",
+      "cluster": "B",
+      "v_score": 0.49,
+      "calibration_status": "documented_assumption_to_calibrate",
+      "atlas_context": "Dibru-Lohit riverine confluence flood plain and foothills approach.",
+      "centroid": [27.492, 95.347],
+      "radius_km": 26
+    },
+    {
+      "id": "hojai",
+      "name": "Hojai / Lumding",
+      "state": "Assam",
+      "cluster": "B",
+      "v_score": 0.45,
+      "calibration_status": "documented_assumption_to_calibrate",
+      "atlas_context": "Kopili-Jamuna flood basin at the gateway to Dima Hasao hill climb.",
+      "centroid": [25.754, 93.173],
+      "radius_km": 24
+    },
+    {
+      "id": "dima_hasao",
+      "name": "Dima Hasao (Haflong)",
+      "state": "Assam",
+      "cluster": "A",
+      "v_score": 0.85,
+      "calibration_status": "prompt_anchor",
+      "atlas_context": "Anchor district V(Dima Hasao)=0.85. Tectonically fractured Barail/Indo-Burma hills; site of severe May 2022 road & rail collapses.",
+      "centroid": [25.170, 93.018],
+      "radius_km": 32
+    },
+    {
+      "id": "cachar",
+      "name": "Cachar (Silchar)",
+      "state": "Assam",
+      "cluster": "B",
+      "v_score": 0.56,
+      "calibration_status": "documented_assumption_to_calibrate",
+      "atlas_context": "Barak River flood plain receiving hill-runoff surge from Dima Hasao & Meghalaya.",
+      "centroid": [24.833, 92.779],
+      "radius_km": 26
+    },
+    {
+      "id": "sribhumi",
+      "name": "Sribhumi / Karimganj",
+      "state": "Assam",
+      "cluster": "B",
+      "v_score": 0.55,
+      "calibration_status": "documented_assumption_to_calibrate",
+      "atlas_context": "Kushiyara-Barak flood plain on the Tripura/Mizoram gateway.",
+      "centroid": [24.869, 92.358],
+      "radius_km": 22
+    },
+    {
+      "id": "north_tripura",
+      "name": "North Tripura (Dharmanagar)",
+      "state": "Tripura",
+      "cluster": "A",
+      "v_score": 0.58,
+      "calibration_status": "documented_assumption_to_calibrate",
+      "atlas_context": "Jampui/Atharamura hill ridges along NH-8; seasonal cut-slope slides.",
+      "centroid": [24.374, 92.167],
+      "radius_km": 24
+    },
+    {
+      "id": "west_tripura",
+      "name": "West Tripura (Agartala)",
+      "state": "Tripura",
+      "cluster": "B",
+      "v_score": 0.47,
+      "calibration_status": "documented_assumption_to_calibrate",
+      "atlas_context": "Haora riverine plain; urban & monsoon drainage flooding risk.",
+      "centroid": [23.832, 91.287],
+      "radius_km": 24
+    },
+    {
+      "id": "aizawl",
+      "name": "Aizawl",
+      "state": "Mizoram",
+      "cluster": "A",
+      "v_score": 0.78,
+      "calibration_status": "documented_assumption_to_calibrate",
+      "atlas_context": "Steeply folded Surma-group sandstone/shale ridges; Mizoram had the highest mapped landslide count in the 2023 NRSC Atlas.",
+      "centroid": [23.727, 92.718],
+      "radius_km": 26
+    },
+    {
+      "id": "lunglei",
+      "name": "Lunglei",
+      "state": "Mizoram",
+      "cluster": "A",
+      "v_score": 0.80,
+      "calibration_status": "documented_assumption_to_calibrate",
+      "atlas_context": "Highly dissected southern Mizoram ridges with dense monsoon slope failures.",
+      "centroid": [22.887, 92.747],
+      "radius_km": 26
+    },
+    {
+      "id": "dimapur",
+      "name": "Dimapur",
+      "state": "Nagaland",
+      "cluster": "B",
+      "v_score": 0.44,
+      "calibration_status": "documented_assumption_to_calibrate",
+      "atlas_context": "Dhansiri riverine valley gateway before steep NH-29 climb into Kohima.",
+      "centroid": [25.909, 93.727],
+      "radius_km": 22
+    },
+    {
+      "id": "kohima",
+      "name": "Kohima",
+      "state": "Nagaland",
+      "cluster": "A",
+      "v_score": 0.71,
+      "calibration_status": "documented_assumption_to_calibrate",
+      "atlas_context": "Disang shale hill ridges along NH-2/NH-29; active monsoon subsidence and rockslides.",
+      "centroid": [25.675, 94.109],
+      "radius_km": 24
+    },
+    {
+      "id": "phek",
+      "name": "Phek (Kikruma)",
+      "state": "Nagaland",
+      "cluster": "A",
+      "v_score": 0.79,
+      "calibration_status": "documented_assumption_to_calibrate",
+      "atlas_context": "Steep eastern Naga Hills; site of the July 2018 Kikruma deep translational landslide.",
+      "centroid": [25.662, 94.474],
+      "radius_km": 24
+    },
+    {
+      "id": "jiribam",
+      "name": "Jiribam",
+      "state": "Manipur",
+      "cluster": "B",
+      "v_score": 0.52,
+      "calibration_status": "documented_assumption_to_calibrate",
+      "atlas_context": "Barak-Jiri riverine border corridor transitioning into steep NH-37 hills.",
+      "centroid": [24.803, 93.120],
+      "radius_km": 20
+    },
+    {
+      "id": "noney",
+      "name": "Noney (Tupul)",
+      "state": "Manipur",
+      "cluster": "A",
+      "v_score": 0.83,
+      "calibration_status": "documented_assumption_to_calibrate",
+      "atlas_context": "Fragile western Manipur hill tracts along NH-37; site of the June 2022 Tupul/Noney catastrophic landslide.",
+      "centroid": [24.865, 93.621],
+      "radius_km": 24
+    },
+    {
+      "id": "imphal_west",
+      "name": "Imphal West",
+      "state": "Manipur",
+      "cluster": "B",
+      "v_score": 0.45,
+      "calibration_status": "documented_assumption_to_calibrate",
+      "atlas_context": "Imphal valley lacustrine plain; riverine flood exposure, relies heavily on NH-37 & NH-2 lifelines.",
+      "centroid": [24.817, 93.937],
+      "radius_km": 22
+    },
+    {
+      "id": "churachandpur",
+      "name": "Churachandpur",
+      "state": "Manipur",
+      "cluster": "A",
+      "v_score": 0.74,
+      "calibration_status": "documented_assumption_to_calibrate",
+      "atlas_context": "Southern Manipur hill ridges with seasonal slope instability.",
+      "centroid": [24.333, 93.679],
+      "radius_km": 25
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "_note": "Seeded demo accounts for reviewers covering all 4 RBAC roles. Passwords are PBKDF2-SHA256 hashed on startup.",
+  "users": [
+    {
+      "username": "driver1",
+      "password": "driver123",
+      "role": "driver",
+      "full_name": "Bikash Das (Freight Driver)"
+    },
+    {
+      "username": "citizen1",
+      "password": "citizen123",
+      "role": "citizen",
+      "full_name": "Ananya Devi (Citizen Observer)"
+    },
+    {
+      "username": "officer1",
+      "password": "officer123",
+      "role": "field_officer",
+      "full_name": "Rohan Sangma (PWD/BRO Field Officer)"
+    },
+    {
+      "username": "admin1",
+      "password": "admin123",
+      "role": "admin",
+      "full_name": "Control Room Dispatcher (MDoNER)"
+    }
+  ]
+}

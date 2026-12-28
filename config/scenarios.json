@@ -1,0 +1,114 @@
+{
+  "scenarios": [
+    {
+      "id": "dima_hasao_2022",
+      "title": "Dima Hasao Cluster Slides (May 2022)",
+      "date": "2022-05-14",
+      "summary": "Torrential pre-monsoon cloudburst triggered multi-point slope failures across Dima Hasao, cutting off Haflong road/rail links and flooding Cachar.",
+      "events": [
+        {
+          "type": "cloudburst",
+          "edge_id": "e_lumding_haflong",
+          "severity": 3,
+          "duration_ticks": 60,
+          "description": "Pre-monsoon cloudburst over Barail hills (NH-27 Lumding–Haflong)"
+        },
+        {
+          "type": "landslide",
+          "edge_id": "e_haflong_silchar",
+          "severity": 3,
+          "duration_ticks": 60,
+          "description": "May 2022 major debris slide severing Haflong–Silchar corridor"
+        },
+        {
+          "type": "landslide",
+          "edge_id": "e_guwahati_silchar_rail",
+          "severity": 3,
+          "duration_ticks": 60,
+          "description": "New Haflong rail yard mudslide burying Lumding–Badarpur hill railway"
+        }
+      ]
+    },
+    {
+      "id": "tupul_noney_2022",
+      "title": "Tupul / Noney Landslide, Manipur (30 Jun 2022)",
+      "date": "2022-06-30",
+      "summary": "Catastrophic midnight landslide at Tupul/Noney along NH-37 dammed the Ijei River and severed Manipur's Jiribam–Imphal supply lifeline.",
+      "events": [
+        {
+          "type": "landslide",
+          "edge_id": "e_jiribam_noney",
+          "severity": 3,
+          "duration_ticks": 60,
+          "description": "Tupul/Noney slope failure blocking NH-37 approach and impounding Ijei River"
+        },
+        {
+          "type": "landslide",
+          "edge_id": "e_noney_imphal",
+          "severity": 3,
+          "duration_ticks": 60,
+          "description": "NH-37 Noney–Imphal corridor debris blockage"
+        }
+      ]
+    },
+    {
+      "id": "kikruma_phek_2018",
+      "title": "Kikruma / Phek Landslide, Nagaland (29 Jul 2018)",
+      "date": "2018-07-29",
+      "summary": "Massive deep translational landslide near Kikruma in Phek district formed a temporary dam across the Sidzu River and severed eastern Nagaland.",
+      "events": [
+        {
+          "type": "landslide",
+          "edge_id": "e_kohima_phek",
+          "severity": 3,
+          "duration_ticks": 55,
+          "description": "Kikruma deep translational landslide severing Kohima–Phek corridor"
+        }
+      ]
+    },
+    {
+      "id": "mantam_sikkim_2016",
+      "title": "Mantam Landslide, North Sikkim (13 Aug 2016)",
+      "date": "2016-08-13",
+      "summary": "Massive So Bhir rockslide near Mantam village blocked the Kanaka/Teesta tributary, isolating Mangan & Upper Dzongu.",
+      "events": [
+        {
+          "type": "landslide",
+          "edge_id": "e_gangtok_mangan",
+          "severity": 3,
+          "duration_ticks": 55,
+          "description": "Mantam rockslide cutting off North Sikkim Highway (Gangtok–Mangan)"
+        },
+        {
+          "type": "glof",
+          "edge_id": "e_mangan_namchi",
+          "severity": 2,
+          "duration_ticks": 45,
+          "description": "Impounded tributary surge hazard downstream of Mantam"
+        }
+      ]
+    },
+    {
+      "id": "sikkim_quake_2011",
+      "title": "Sikkim Earthquake 6.9 Mw (18 Sep 2011)",
+      "date": "2011-09-18",
+      "summary": "Event-triggered 6.9 Mw Himalayan earthquake triggering widespread landslides along NH-10 and North Sikkim Highway.",
+      "events": [
+        {
+          "type": "earthquake",
+          "edge_id": "e_gangtok_mangan",
+          "severity": 3,
+          "duration_ticks": 65,
+          "description": "6.9 Mw epicenter shock near North Sikkim–Nepal border"
+        },
+        {
+          "type": "earthquake",
+          "edge_id": "e_siliguri_gangtok",
+          "severity": 2,
+          "duration_ticks": 55,
+          "description": "Seismic rockfalls along NH-10 Teesta gorge (Siliguri–Gangtok)"
+        }
+      ]
+    }
+  ]
+}

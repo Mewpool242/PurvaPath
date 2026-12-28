@@ -1,0 +1,67 @@
+:root {
+  /* Surfaces */
+  --bg-page: #F4F6FA;
+  --bg-surface: #FFFFFF;
+  --bg-secondary: #EEF2F7;
+  --bg-tertiary: #E2E8F0;
+  --bg-glass: rgba(255, 255, 255, 0.84);
+  --bg-glass-strong: rgba(255, 255, 255, 0.94);
+
+  /* Borders & Hairlines */
+  --border-subtle: #E3E8EF;
+  --border-strong: #CBD5E1;
+
+  /* Ink */
+  --ink-primary: #0F172A;
+  --ink-secondary: #475569;
+  --ink-muted: #64748B;
+  --ink-inverse: #FFFFFF;
+
+  /* Primary Civic Teal Accent */
+  --accent: #0E7C86;
+  --accent-hover: #0A646D;
+  --accent-soft: #E6F4F5;
+  --accent-halo: rgba(14, 124, 134, 0.16);
+  --accent-border: rgba(14, 124, 134, 0.28);
+
+  /* Multimodal Accent */
+  --rail-ink: #6D28D9;
+  --rail-bg: #F3E8FF;
+  --water-ink: #0369A1;
+  --water-bg: #E0F2FE;
+
+  /* Colour-blind-safe Risk Palette (Light-tuned >= 4.5:1 contrast) */
+  --risk-safe: #15803D;
+  --risk-safe-bg: #DCFCE7;
+  --risk-safe-halo: rgba(21, 128, 61, 0.16);
+
+  --risk-warn: #B45309;
+  --risk-warn-bg: #FEF3C7;
+  --risk-warn-halo: rgba(180, 83, 9, 0.18);
+
+  --risk-high: #B91C1C;
+  --risk-high-bg: #FEE2E2;
+  --risk-high-halo: rgba(185, 28, 28, 0.18);
+
+  /* Elevations (Two-layer soft shadows; no dark neon glow) */
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.06), 0 8px 24px rgba(15, 23, 42, 0.06);
+  --shadow-floating: 0 4px 12px rgba(15, 23, 42, 0.08), 0 16px 32px rgba(15, 23, 42, 0.08);
+  --shadow-accent: 0 2px 8px rgba(14, 124, 134, 0.20), 0 8px 20px rgba(14, 124, 134, 0.10);
+
+  /* Focus Ring */
+  --focus-ring: #0E7C86;
+}
+
+/* Future dark theme override hook */
+[data-theme="dark"] {
+  --bg-page: #0B1120;
+  --bg-surface: #111827;
+  --bg-secondary: #1E293B;
+  --bg-tertiary: #334155;
+  --bg-glass: rgba(17, 24, 39, 0.84);
+  --border-subtle: #263244;
+  --border-strong: #3B4B64;
+  --ink-primary: #F8FAFC;
+  --ink-secondary: #CBD5E1;
+  --ink-muted: #94A3B8;
+}

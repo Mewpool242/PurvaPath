@@ -1,0 +1,113 @@
+{
+  "_meta": {
+    "description": "Seeded regional emergency & logistics suppliers in North-East India for Decision Centre supplier-switching recommendations.",
+    "simulated_notice": "SIMULATED DATA — Supplier stock levels, reliability percentages, and dispatch capacities are seeded simulation parameters.",
+    "score_formula": "AI Score (0-100) = 0.35 * Reliability(%) + 0.30 * (100 - RouteRisk(%)) + 0.20 * StockCoverage(%) + 0.15 * SpeedScore(%)"
+  },
+  "suppliers": [
+    {
+      "id": "sup_pharma_silchar",
+      "name": "PharmaHub Silchar Depot",
+      "node_id": "silchar",
+      "city": "Silchar",
+      "state": "Assam",
+      "category": "Medical & Cold-Chain",
+      "supported_cargos": ["medicines", "perishables", "general"],
+      "stock_units": 820,
+      "reliability_pct": 94,
+      "dispatch_prep_mins": 25,
+      "simulated": true
+    },
+    {
+      "id": "sup_med_guwahati",
+      "name": "Brahmaputra Medical Logistics Hub",
+      "node_id": "guwahati",
+      "city": "Guwahati",
+      "state": "Assam",
+      "category": "Medical & Cold-Chain",
+      "supported_cargos": ["medicines", "perishables", "general"],
+      "stock_units": 1200,
+      "reliability_pct": 96,
+      "dispatch_prep_mins": 20,
+      "simulated": true
+    },
+    {
+      "id": "sup_med_dimapur",
+      "name": "Dimapur Foothills Forward Depot",
+      "node_id": "dimapur",
+      "city": "Dimapur",
+      "state": "Nagaland",
+      "category": "Multi-Cargo Forward Depot",
+      "supported_cargos": ["medicines", "food_grains", "fuel_lpg", "general"],
+      "stock_units": 640,
+      "reliability_pct": 91,
+      "dispatch_prep_mins": 30,
+      "simulated": true
+    },
+    {
+      "id": "sup_fci_jorhat",
+      "name": "Upper Assam Grain & Essentials Reserve",
+      "node_id": "jorhat",
+      "city": "Jorhat",
+      "state": "Assam",
+      "category": "Food Grains & Essentials",
+      "supported_cargos": ["food_grains", "perishables", "general"],
+      "stock_units": 1450,
+      "reliability_pct": 92,
+      "dispatch_prep_mins": 35,
+      "simulated": true
+    },
+    {
+      "id": "sup_ioc_numaligarh",
+      "name": "Numaligarh Fuel & LPG Terminal",
+      "node_id": "tezpur",
+      "city": "Tezpur / Numaligarh",
+      "state": "Assam",
+      "category": "Fuel & Energy",
+      "supported_cargos": ["fuel_lpg", "construction", "general"],
+      "stock_units": 980,
+      "reliability_pct": 93,
+      "dispatch_prep_mins": 30,
+      "simulated": true
+    },
+    {
+      "id": "sup_siliguri_gateway",
+      "name": "Siliguri North-Bengal Gateway Depot",
+      "node_id": "siliguri",
+      "city": "Siliguri",
+      "state": "West Bengal",
+      "category": "Mainland Intermodal Hub",
+      "supported_cargos": ["medicines", "perishables", "fuel_lpg", "food_grains", "general", "construction"],
+      "stock_units": 1600,
+      "reliability_pct": 95,
+      "dispatch_prep_mins": 25,
+      "simulated": true
+    },
+    {
+      "id": "sup_agartala_reserve",
+      "name": "Tripura Southern Relief Warehouse",
+      "node_id": "agartala",
+      "city": "Agartala",
+      "state": "Tripura",
+      "category": "Emergency Relief Reserve",
+      "supported_cargos": ["medicines", "food_grains", "perishables", "general"],
+      "stock_units": 560,
+      "reliability_pct": 89,
+      "dispatch_prep_mins": 35,
+      "simulated": true
+    },
+    {
+      "id": "sup_bongaigaon_infra",
+      "name": "Jogighopa Multi-Modal Freight Yard",
+      "node_id": "bongaigaon",
+      "city": "Bongaigaon / Jogighopa",
+      "state": "Assam",
+      "category": "Heavy & Multimodal Freight",
+      "supported_cargos": ["construction", "food_grains", "fuel_lpg", "general"],
+      "stock_units": 1100,
+      "reliability_pct": 90,
+      "dispatch_prep_mins": 40,
+      "simulated": true
+    }
+  ]
+}

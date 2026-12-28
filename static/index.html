@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NER Smart Logistics &amp; Accessibility Intelligence Platform</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="/static/styles.css?v=2.3" />
+</head>
+<body>
+  <a href="#main-workspace" class="skip-link">Skip to main command workspace</a>
+
+  <div class="app-shell">
+    <header class="top-header" role="banner">
+      <div class="brand-group">
+        <h1 class="brand-title" id="app-title-el">NER Smart Logistics &amp; Accessibility Intelligence Platform</h1>
+        <span class="status-pill sim-badge" id="sim-badge-el" title="All telemetry, weather, GPS, and ML training data are simulated for BCS506 / SIH26002 evaluation.">
+          SIMULATED DATA (BCS506)
+        </span>
+        <span class="status-pill live-pill" id="sse-status" role="status" aria-live="polite">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>Live SSE</span>
+        </span>
+        <span class="status-pill" id="weather-source-pill">Weather: Simulated</span>
+        <span class="status-pill" id="offline-status-pill" role="status" aria-live="polite">Online — Synced (0 queued)</span>
+        <span class="status-pill emerg-pill" id="emergency-header-pill" hidden>EMERGENCY MODE ACTIVE</span>
+      </div>
+
+      <div class="header-controls">
+        <select id="lang-select" class="lang-select" aria-label="Interface and alert language">
+          <option value="en">EN (English)</option>
+          <option value="hi">HI (हिन्दी*)</option>
+          <option value="as">AS (অসমীয়া*)</option>
+          <option value="bn">BN (বাংলা*)</option>
+        </select>
+        <button type="button" id="toggle-offline-sim-btn" class="btn btn-secondary btn-sm" title="Simulate offline network disconnection for testing IndexedDB sync">
+          Simulate Offline
+        </button>
+        <span id="current-user-chip" class="role-chip">Read-Only</span>
+        <button id="open-auth-btn" type="button" class="btn btn-primary btn-sm">Sign In / Switch Role</button>
+        <button id="logout-btn" type="button" class="btn btn-secondary btn-sm" hidden>Logout</button>
+      </div>
+    </header>
+
+    <div class="landing-banner" id="landing-banner">
+      <div>
+        <strong>SIH26002 (MDoNER) Academic Prototype — BMSIT BCS506:</strong>
+        Live risk-weighted logistics routing (<code>R(s,t)=V(d)×(1+α·W)</code>), bridge &amp; landslide resilience, ML disruption forecasting (trained on simulated history), emergency hospital access &amp; offline reporting.
+        <span id="lang-review-note" class="meta-note" style="margin-left:6px;"></span>
+      </div>
+      <button type="button" id="dismiss-landing-btn" class="btn btn-secondary btn-sm" aria-label="Dismiss welcome banner">Dismiss</button>
+    </div>
+
+    <section class="kpi-strip" aria-label="Live simulation KPIs">
+      <div class="kpi-card" id="kpi-card-events"><div class="kpi-label">Active Events</div><div class="kpi-value" id="kpi-active-events">0</div></div>
+      <div class="kpi-card" id="kpi-card-blocked"><div class="kpi-label">Blocked Edges</div><div class="kpi-value" id="kpi-blocked-segments">0</div></div>
+      <div class="kpi-card" id="kpi-card-missions"><div class="kpi-label">Missions at Risk</div><div class="kpi-value" id="kpi-missions-risk">0</div></div>
+      <div class="kpi-card"><div class="kpi-label">Rerouted</div><div class="kpi-value" id="kpi-vehicles-rerouted">0</div></div>
+      <div class="kpi-card"><div class="kpi-label">Avg Delay Avoided</div><div class="kpi-value" id="kpi-delay-avoided">0m</div></div>
+      <div class="kpi-card"><div class="kpi-label">Connectivity</div><div class="kpi-value" id="kpi-connectivity">100</div></div>
+      <div class="kpi-card" id="kpi-card-isolated"><div class="kpi-label">Isolated Towns</div><div class="kpi-value" id="kpi-isolated">0</div></div>
+    </section>
+
+    <main id="main-workspace" class="workspace">
+      <nav class="left-rail" role="tablist" aria-label="Platform sections">
+        <button class="nav-rail-btn" role="tab" id="tab-btn-planner" aria-controls="panel-planner" aria-selected="true" data-tab="planner">
+          <span class="nav-icon" aria-hidden="true">🚚</span><span data-i18n="tab_planner">Missions</span>
+        </button>
+        <button class="nav-rail-btn" role="tab" id="tab-btn-sim" aria-controls="panel-sim" aria-selected="false" data-tab="sim">
+          <span class="nav-icon" aria-hidden="true">⛈️</span><span data-i18n="tab_sim">Sim &amp; ML</span>
+        </button>
+        <button class="nav-rail-btn" role="tab" id="tab-btn-alerts" aria-controls="panel-alerts" aria-selected="false" data-tab="alerts">
+          <span class="nav-icon" aria-hidden="true">🔔</span><span data-i18n="tab_alerts">Alerts</span>
+          <span class="unread-dot" id="alerts-unread-badge" hidden>0</span>
+        </button>
+        <button class="nav-rail-btn" role="tab" id="tab-btn-reports" aria-controls="panel-reports" aria-selected="false" data-tab="reports">
+          <span class="nav-icon" aria-hidden="true">📷</span><span data-i18n="tab_reports">Reports</span>
+        </button>
+        <button class="nav-rail-btn" role="tab" id="tab-btn-access" aria-controls="panel-access" aria-selected="false" data-tab="access">
+          <span class="nav-icon" aria-hidden="true">🏥</span><span data-i18n="tab_access">Access</span>
+        </button>
+        <button class="nav-rail-btn" role="tab" id="tab-btn-analytics" aria-controls="panel-analytics" aria-selected="false" data-tab="analytics">
+          <span class="nav-icon" aria-hidden="true">📊</span><span data-i18n="tab_analytics">Analytics</span>
+        </button>
+      </nav>
+
+      <aside class="sidebar" aria-label="Control panels">
+        <!-- TAB 1: MISSIONS & TRIP PLANNER -->
+        <section class="tab-panel" id="panel-planner" role="tabpanel" aria-labelledby="tab-btn-planner">
+          <div class="card">
+            <h2 class="card-title"><span>Mission &amp; Route Planner</span><span class="meta-note">Driver / Admin</span></h2>
+
+            <label for="town-filter">Filter Towns (~38 NER &amp; Gateway Nodes)</label>
+            <input type="text" id="town-filter" placeholder="Search Guwahati, Imphal, Siliguri, Tawang…" />
+
+            <label for="source-select">Origin Town</label>
+            <div class="input-row">
+              <select id="source-select"></select>
+              <button type="button" id="pick-source-btn" class="btn btn-secondary btn-sm btn-pick" aria-pressed="false">Pin</button>
+            </div>
+
+            <label for="dest-select">Destination Town</label>
+            <div class="input-row">
+              <select id="dest-select"></select>
+              <button type="button" id="pick-dest-btn" class="btn btn-secondary btn-sm btn-pick" aria-pressed="false">Pin</button>
+            </div>
+
+            <div class="two-col">
+              <div>
+                <label for="cargo-select">Cargo Type</label>
+                <select id="cargo-select"></select>
+              </div>
+              <div>
+                <label for="priority-select">Mission Priority</label>
+                <select id="priority-select">
+                  <option value="critical">Critical (Max Risk Aversion)</option>
+                  <option value="high">High Priority</option>
+                  <option value="normal" selected>Normal Priority</option>
+                </select>
+              </div>
+            </div>
+            <div class="meta-note" id="cargo-desc"></div>
+
+            <label for="deadline-input">Delivery Deadline (minutes, optional)</label>
+            <input type="number" id="deadline-input" placeholder="Auto-computed from priority if blank" min="60" max="4000" />
+
+            <label class="checkbox-row">
+              <input type="checkbox" id="multimodal-toggle" />
+              <span>Allow limited rail &amp; NW-2 waterway fallbacks</span>
+            </label>
+
+            <div class="btn-grid">
+              <button type="button" id="plan-preview-btn" class="btn btn-secondary" data-i18n="preview_routes">Preview Routes</button>
+              <button type="button" id="plan-dispatch-btn" class="btn btn-primary" data-i18n="plan_dispatch">Create Mission &amp; Start Vehicle</button>
+            </div>
+            <div class="meta-note" id="planner-auth-msg" role="status"></div>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title"><span>Route Comparison &amp; Factor Breakdown</span><span id="delay-avoided-pill" class="badge badge-low">0m avoided</span></h2>
+            <div id="route-results-list"><p class="meta-note">Preview or launch a mission to compare baseline shortest vs up to 3 risk-aware routes.</p></div>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title">Active Missions &amp; Live Vehicles (SIMULATED GPS)</h2>
+            <div id="missions-list" class="item-list"></div>
+          </div>
+        </section>
+
+        <!-- TAB 2: DISRUPTION SIMULATOR + ML PREDICTOR -->
+        <section class="tab-panel" id="panel-sim" role="tabpanel" aria-labelledby="tab-btn-sim" hidden>
+          <div class="card">
+            <h2 class="card-title">Historical NER Scenario Presets</h2>
+            <div id="scenario-buttons" class="item-list"></div>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title">Trigger Disruption (Admin)</h2>
+            <label for="category-filter-select">Disruption Category Filter</label>
+            <select id="category-filter-select">
+              <option value="all" selected>All (Natural + Bridges + Road + Traffic)</option>
+              <option value="natural">Natural Hazards Only</option>
+            </select>
+
+            <label for="hazard-type-select">Event Type</label>
+            <select id="hazard-type-select"></select>
+            <div class="meta-note" id="hazard-type-desc"></div>
+
+            <label for="hazard-edge-select">Target Segment / Bridge</label>
+            <div class="input-row">
+              <select id="hazard-edge-select"></select>
+              <button type="button" id="pick-edge-btn" class="btn btn-secondary btn-sm btn-pick" aria-pressed="false">Pin</button>
+            </div>
+
+            <label for="hazard-severity">Severity</label>
+            <select id="hazard-severity">
+              <option value="1">1 — Advisory / Minor Delay</option>
+              <option value="2">2 — Major Hazard (High Risk)</option>
+              <option value="3" selected>3 — Severe Closure (Blocked)</option>
+            </select>
+
+            <div class="btn-grid">
+              <button type="button" id="trigger-hazard-btn" class="btn btn-danger">Trigger Event</button>
+              <button type="button" id="clear-events-btn" class="btn btn-secondary">Clear All Events</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title">Simulator, Weather Adapter &amp; Risk α</h2>
+            <label class="checkbox-row">
+              <input type="checkbox" id="auto-random-toggle" />
+              <span>Auto-Random Weighted Events</span>
+            </label>
+            <div class="two-col">
+              <div>
+                <label for="sim-season">Season</label>
+                <select id="sim-season">
+                  <option value="pre_monsoon">Pre-Monsoon</option>
+                  <option value="monsoon">Monsoon Peak</option>
+                  <option value="winter">Winter / Fog</option>
+                </select>
+              </div>
+              <div>
+                <label for="weather-provider-select">Weather Provider</label>
+                <select id="weather-provider-select">
+                  <option value="simulated">Simulated Engine</option>
+                  <option value="open_meteo">Open-Meteo Live (Cached)</option>
+                </select>
+              </div>
+            </div>
+            <label for="sim-speed">Speed: <span id="sim-speed-val">1.00x</span></label>
+            <input type="range" id="sim-speed" min="0.25" max="4.0" step="0.25" value="1.0" />
+            <label for="sim-alpha">Risk Escalation α: <span id="sim-alpha-val">0.80</span></label>
+            <input type="range" id="sim-alpha" min="0.0" max="2.5" step="0.1" value="0.8" />
+            <label for="sim-seed">PRNG Seed</label>
+            <div class="input-row">
+              <input type="number" id="sim-seed" value="42" />
+              <button type="button" id="apply-sim-btn" class="btn btn-primary btn-sm">Apply</button>
+            </div>
+            <button type="button" id="reset-demo-btn" class="btn btn-warn btn-block" style="margin-top:8px;">Reset Entire Simulation</button>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title">
+              <span>ML Disruption Predictor (6–12h)</span>
+              <button type="button" id="retrain-ml-btn" class="btn btn-secondary btn-sm">Retrain ML</button>
+            </h2>
+            <div class="meta-note" id="ml-training-note"></div>
+            <div id="ml-eval-comparison" class="list-item" style="margin-bottom:8px;"></div>
+            <div id="ml-predictions-list" class="item-list"></div>
+          </div>
+        </section>
+
+        <!-- TAB 3: AUTOMATED ALERT CENTRE -->
+        <section class="tab-panel" id="panel-alerts" role="tabpanel" aria-labelledby="tab-btn-alerts" hidden>
+          <div class="card">
+            <h2 class="card-title">Automated Alert Centre</h2>
+            <div class="two-col">
+              <div>
+                <label for="alert-status-filter">Status Filter</label>
+                <select id="alert-status-filter">
+                  <option value="all">All Alerts</option>
+                  <option value="active" selected>Active Only</option>
+                  <option value="acknowledged">Acknowledged</option>
+                  <option value="resolved">Resolved</option>
+                </select>
+              </div>
+              <div>
+                <label for="alert-type-filter">Alert Type</label>
+                <select id="alert-type-filter"><option value="all">All Types</option></select>
+              </div>
+            </div>
+            <label class="checkbox-row">
+              <input type="checkbox" id="alert-role-only" />
+              <span>Filter to alerts relevant to my signed-in role</span>
+            </label>
+            <div id="alerts-centre-list" class="item-list"></div>
+          </div>
+        </section>
+
+        <!-- TAB 4: FIELD REPORTING & PHOTO QUEUE -->
+        <section class="tab-panel" id="panel-reports" role="tabpanel" aria-labelledby="tab-btn-reports" hidden>
+          <div class="card">
+            <h2 class="card-title">Geo-Tagged Field Report (Offline-First)</h2>
+            <p class="meta-note">Starts <strong>UNVERIFIED</strong>. Updates risk only after Admin approval or 3 independent confirmations. Works offline via IndexedDB queue.</p>
+
+            <label for="report-type-select">Incident Type</label>
+            <select id="report-type-select"></select>
+
+            <label for="report-edge-select">Affected Corridor</label>
+            <div class="input-row">
+              <select id="report-edge-select"></select>
+              <button type="button" id="pick-report-btn" class="btn btn-secondary btn-sm btn-pick" aria-pressed="false">Pin</button>
+            </div>
+
+            <label for="report-coords-display">Pinned Coordinates</label>
+            <input type="text" id="report-coords-display" readonly value="Auto-centered on selected corridor" />
+
+            <label for="report-severity">Severity</label>
+            <select id="report-severity">
+              <option value="1">1 — Minor / Slowdown</option>
+              <option value="2">2 — Major Hazard</option>
+              <option value="3" selected>3 — Road Impassable</option>
+            </select>
+
+            <label for="report-desc">Field Description</label>
+            <textarea id="report-desc">Fresh debris &amp; slope movement observed on highway section.</textarea>
+
+            <div id="photo-upload-wrap">
+              <label for="report-photo-input">Field Photograph (Field Officer / Admin, max 2MB PNG/JPEG/WEBP)</label>
+              <input type="file" id="report-photo-input" accept="image/png,image/jpeg,image/webp" />
+              <img id="report-photo-preview" class="report-thumb" alt="Selected incident photo preview" hidden />
+            </div>
+
+            <button type="button" id="submit-report-btn" class="btn btn-warn btn-block" style="margin-top:8px;">Submit Report</button>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title"><span>Verification Queue</span><span id="pending-reports-count" class="badge badge-unverified">0 pending</span></h2>
+            <div id="reports-queue-list" class="item-list"></div>
+          </div>
+        </section>
+
+        <!-- TAB 5: ACCESSIBILITY & EMERGENCY MODE -->
+        <section class="tab-panel" id="panel-access" role="tabpanel" aria-labelledby="tab-btn-access" hidden>
+          <div class="card">
+            <h2 class="card-title">
+              <span>Emergency Hospital Mode (Admin)</span>
+              <button type="button" id="toggle-emergency-btn" class="btn btn-danger btn-sm">Enable Emergency Mode</button>
+            </h2>
+            <p class="meta-note">Routes from relief hubs (Guwahati, Silchar, Siliguri, Dimapur) to referral hospitals &amp; DHQs (approximate coordinates).</p>
+            <div id="emergency-hospitals-list" class="item-list"></div>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title">District Connectivity Roll-Up</h2>
+            <div id="district-rollup-list" class="item-list"></div>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title">Settlement Accessibility Index (0–100)</h2>
+            <div id="settlements-list" class="item-list"></div>
+          </div>
+        </section>
+
+        <!-- TAB 6: BOTTLENECKS, SUPPLY GAPS & ANALYTICS -->
+        <section class="tab-panel" id="panel-analytics" role="tabpanel" aria-labelledby="tab-btn-analytics" hidden>
+          <div class="card">
+            <h2 class="card-title">Corridor Bottlenecks (By Failure &amp; Delay)</h2>
+            <div id="bottlenecks-list" class="item-list"></div>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title">Supply-Chain Gaps (By Priority &amp; Delay)</h2>
+            <div id="supply-gaps-list" class="item-list"></div>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title">Network Risk Over Time (Simulated)</h2>
+            <div class="chart-box"><svg id="chart-risk" class="chart-svg" viewBox="0 0 380 140"></svg></div>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title">Delay Avoided &amp; Blocked Segments</h2>
+            <div class="chart-box"><svg id="chart-delay" class="chart-svg" viewBox="0 0 380 140"></svg></div>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title">Event Timeline &amp; Audit Log</h2>
+            <div id="event-logs-list" class="item-list"></div>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title">Calibration &amp; Risk Formula Notes</h2>
+            <p class="meta-note"><code>R(s,t) = V(d) × (1 + α·W(s,t))</code></p>
+            <p class="meta-note" id="calibration-note-text"></p>
+          </div>
+        </section>
+      </aside>
+
+      <section class="main-stage" aria-label="Spatial map and network topology views">
+        <div class="stage-toolbar">
+          <div class="input-row">
+            <button type="button" id="view-map-btn" class="btn btn-primary btn-sm" data-i18n="view_map">Command Map</button>
+            <button type="button" id="view-schematic-btn" class="btn btn-secondary btn-sm" data-i18n="view_schematic">Network Schematic</button>
+          </div>
+          <div class="meta-note" id="stage-meta-note">Showing GIS corridors, bridges, settlements, hospitals (approximate), and simulated GPS vehicles.</div>
+        </div>
+
+        <div class="stage-view-wrap">
+          <div id="map-pick-banner" class="map-pick-banner" role="status" aria-live="polite" hidden></div>
+          <div id="map" role="application" aria-label="Interactive GIS map of North East India corridors"></div>
+          <div id="schematic-view" hidden></div>
+
+          <div class="map-overlay-legend" id="map-legend" aria-label="Color-blind-safe risk legend">
+            <strong>Risk, Bridge &amp; Mode Legend</strong>
+            <div class="legend-item"><span class="swatch-line" style="border-top-color:#009e73;"></span><span>✓ Low Risk (R &lt; 0.65)</span></div>
+            <div class="legend-item"><span class="swatch-line" style="border-top-color:#e69f00; border-top-style:dashed;"></span><span>▲ Medium Risk (0.65–1.05)</span></div>
+            <div class="legend-item"><span class="swatch-line" style="border-top-color:#d55e00; border-top-style:dashed;"></span><span>⚠ High Risk (1.05+)</span></div>
+            <div class="legend-item"><span class="swatch-line" style="border-top-color:#cc3366; border-top-style:dotted;"></span><span>✕ Blocked / Impassable</span></div>
+            <div class="legend-item"><span class="swatch-line" style="border-top-color:#38bdf8;"></span><span>Recommended Route</span></div>
+            <div class="legend-item"><span class="swatch-line" style="border-top-color:#f43f5e;"></span><span>Emergency Hospital Route</span></div>
+            <div class="legend-item"><span class="swatch-line" style="border-top-color:#a855f7; border-top-style:dotted;"></span><span>Rail / NW-2 (Limited)</span></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast-container" class="toast-container" role="region" aria-live="polite"></div>
+
+  <div id="auth-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title" hidden>
+    <div class="modal-card">
+      <div class="card-title">
+        <span id="auth-modal-title">Sign In</span>
+        <button type="button" id="close-auth-btn" class="btn btn-secondary btn-sm">Close</button>
+      </div>
+      <div class="btn-grid" style="margin-bottom:10px;">
+        <button type="button" id="auth-mode-login" class="btn btn-primary btn-sm">Login</button>
+        <button type="button" id="auth-mode-register" class="btn btn-secondary btn-sm">Register Account</button>
+      </div>
+      <form id="auth-form">
+        <label for="auth-username">Username</label>
+        <input type="text" id="auth-username" required autocomplete="username" />
+        <label for="auth-password">Password</label>
+        <input type="password" id="auth-password" required autocomplete="current-password" />
+        <div id="register-extra-fields" hidden>
+          <label for="auth-fullname">Full Name</label>
+          <input type="text" id="auth-fullname" placeholder="Optional display name" />
+          <label for="auth-role">Role</label>
+          <select id="auth-role">
+            <option value="driver">Driver / Operator</option>
+            <option value="citizen">Citizen</option>
+            <option value="field_officer">Field Officer (PWD / BRO)</option>
+            <option value="admin">Admin / Dispatcher</option>
+          </select>
+        </div>
+        <div id="auth-error" class="meta-note" style="color:#fda4af;" role="alert"></div>
+        <button type="submit" id="auth-submit-btn" class="btn btn-primary btn-block" style="margin-top:10px;">Sign In</button>
+      </form>
+      <div class="demo-creds-box">
+        <strong style="font-size:12px; color:var(--accent);">Seeded Demo Accounts (All 4 Roles)</strong>
+        <div id="demo-accounts-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="/static/offline_sync.js?v=2.2"></script>
+  <script src="/static/map_view.js?v=2.2"></script>
+  <script src="/static/network_view.js?v=2.2"></script>
+  <script src="/static/analytics.js?v=2.2"></script>
+  <script src="/static/app.js?v=2.2"></script>
+</body>
+</html>
